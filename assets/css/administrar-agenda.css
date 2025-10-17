@@ -1,0 +1,99 @@
+.calendar {
+    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.calendar-head .col {
+    padding: .5rem 0;
+    letter-spacing: .08em;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: .35rem;
+    min-height: 420px;
+}
+
+.day-cell {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 14px;
+    padding: .65rem .5rem .5rem;
+    min-height: 92px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    transition: transform .08s ease, background .08s ease;
+}
+
+.day-cell:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+}
+
+.day-cell.other-month {
+    opacity: .45;
+}
+
+.day-cell.today {
+    outline: 2px solid #0d6efd;
+}
+
+.day-cell.selected {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .25) inset;
+}
+
+.day-num {
+    font-weight: 700;
+    font-size: .95rem;
+    opacity: .9;
+}
+
+.event-dots {
+    position: absolute;
+    left: .55rem;
+    bottom: .45rem;
+    display: flex;
+    gap: .25rem;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6ea8fe;
+    opacity: .9;
+}
+
+.dot.cancelada {
+    background: #dc3545;
+}
+
+.dot.confirmada {
+    background: #0dcaf0;
+}
+
+.dot.realizada {
+    background: #20c997;
+}
+
+.dot.bloqueo {
+    background: #adb5bd;
+}
+
+.calendar-side {
+    backdrop-filter: blur(6px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.list-group-item {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, .08);
+}
+
+.list-group-item .badge {
+    font-weight: 600;
+}

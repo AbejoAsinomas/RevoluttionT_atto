@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Revolution Tattoo</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800;900&family=Kanit:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="../assets/css/Style.css">
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="../assets/img/logoRevol.svg" width="70" height="70" alt="Revolution" class="rounded" />
+        <span class="fw-bold">Revolution Tattoo</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNav"
+        aria-controls="offcanvasNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portafolio">Portafolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tienda">Tienda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#acerca">Acerca de Nosotros</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-rt" href="#contacto"><i
+                class="bi bi-calendar2-check"></i>Reservas</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-rt" href="login.html"><i
+                class="bi bi-person-fill"></i>Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Offcanvas (menú móvil) -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNav">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Tattoo Revolution</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-grid gap-2 fs-5">
+      <a class="nav-link" href="#home" data-bs-dismiss="offcanvas">Inicio</a>
+      <a class="nav-link" href="#portafolio" data-bs-dismiss="offcanvas">Portafolio</a>
+      <a class="nav-link" href="#tienda" data-bs-dismiss="offcanvas">Tienda</a>
+      <a class="nav-link" href="#acerca" data-bs-dismiss="offcanvas">Acerca de nosotros</a>
+      <a class="btn btn-rt mt-2" href="#contacto" data-bs-dismiss="offcanvas">Reservas</a>
+      <div class="d-flex gap-3 mt-3">
+        <a class="rt-badge" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a class="rt-badge" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a class="rt-badge" href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="home" class="hero d-flex align-items-center">
+    <div class="hero-bg">
+      <img src="../assets/img/FondoA.png" alt="Tattoo espalda" class="hero-img">
+    </div>
+    <div class="container hero-content py-5">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7">
+          <h1 class="hero-title">REVOLUTION</h1>
+          <h2 class="hero-sub mb-4">TATTOO</h2>
+          <div class="d-flex gap-3">
+            <a href="#contacto" class="btn btn-rt btn-lg px-4">Reservas</a>
+            <a href="../html/Portafolio-usuario.html#portafolio" class="btn btn-outline-light btn-lg px-4">Ver
+              Portafolio</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <a href="https://www.instagram.com/olaf_tatuador/" target="_blank" rel="noopener"
+            class="d-inline-flex align-items-center gap-3 rt-badge instagram">
+            <i class="bi bi-instagram"></i><span>@Revolutiontattoo</span>
+          </a>
+          <a href="https://www.facebook.com/faberolaftattoo" target="_blank" rel="noopener"
+            class="d-inline-flex align-items-center gap-3 rt-badge ms-2 mt-2 facebook">
+            <i class="bi bi-facebook"></i><span>@Revolutiontattoo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- PORTAFOLIO -->
+  <section id="portafolio" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">PORTAFOLIO</h2>
+
+      <div id="carouselPortafolio" class="carousel slide rt-carousel mb-4" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselPortafolio" data-bs-slide-to="0" class="active"
+            aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselPortafolio" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselPortafolio" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="rt-blurframe"><img src="../assets/img/portafolio (1).jpg" class="rt-heroimg" alt="Trabajo 1">
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="rt-blurframe"><img src="../assets/img/portafolio (2).jpg" class="rt-heroimg" alt="Trabajo 2">
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="rt-blurframe"><img src="../assets/img/portafolio (3).jpg" class="rt-heroimg" alt="Trabajo 3">
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselPortafolio" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselPortafolio" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <button class="btn btn-outline-light btn-sm rt-fs-btn rt-fs-btn--carousel" id="carouselFs" type="button"
+          aria-label="Pantalla completa">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+      </div>
+
+      <!-- Grid de miniaturas -->
+      <div class="row g-3">
+        <div class="col-6 col-sm-4 col-lg-3">
+          <div class="glow-card p-2"><img class="thumb w-100" src="../assets/img/Portafolio (1).jpeg" alt="thumb 1">
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-3">
+          <div class="glow-card p-2"><img class="thumb w-100" src="../assets/img/Portafolio (1).jpg" alt="thumb 2">
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-3">
+          <div class="glow-card p-2"><img class="thumb w-100" src="../assets/img/Portafolio (2).jpg" alt="thumb 3">
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-3">
+          <div class="glow-card p-2"><img class="thumb w-100" src="../assets/img/Portafolio (3).jpg" alt="thumb 4">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TIENDA -->
+  <section id="tienda" class="py-5">
+    <div class="container">
+      <a href="tienda-usuario.html">
+        <h2 class="section-title mb-1">TIENDA</h2>
+      </a>
+      <p class="text-white-50 mb-4">Tipo de Joyería</p>
+
+      <!-- Categorías (estático, diseño original) -->
+      <div class="row g-4 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="h-100 glow-card p-3">
+            <div class="icon-tienda mb-2"><i class="bi bi-ear"></i></div>
+            <h5 class="fw-bold">OREJAS</h5>
+            <p class="small text-white-50 mb-0">Amplia variedad de piezas para perforaciones en orejas, de alta calidad
+              y sin comprometer la comodidad.</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="h-100 glow-card p-3">
+            <div class="icon-tienda mb-2"><i class="bi bi-emoji-smile"></i></div>
+            <h5 class="fw-bold">BOCA</h5>
+            <p class="small text-white-50 mb-0">Modelos pensados para zonas como labios y frenillos. Materiales
+              hipoalergénicos.</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="h-100 glow-card p-3">
+            <div class="icon-tienda mb-2"><i class="bi bi-person"></i></div>
+            <h5 class="fw-bold">FACIAL</h5>
+            <p class="small text-white-50 mb-0">Selección refinada para cejas, nariz y pómulos. Estilo y seguridad.</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="h-100 glow-card p-3">
+            <div class="icon-tienda mb-2"><i class="bi bi-droplet"></i></div>
+            <h5 class="fw-bold">LENGUA</h5>
+            <p class="small text-white-50 mb-0">Piezas con altos estándares de higiene, confort y materiales premium.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos dinámicos (últimos 5) -->
+      <div class="row g-4" id="indexStoreGrid"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ACERCA DE NOSOTROS -->
+  <section id="acerca" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">ACERCA DE NOSOTROS</h2>
+      <div class="row gy-4 align-items-center">
+        <div class="col-lg-6">
+          <p class="quote">“Cada tatuaje que creamos es único, pensado a mano y con el corazón, porque tu piel merece
+            más que un diseño: merece arte con intención.”</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="map-wrap"><iframe title="Mapa Revolution Tattoo"
+              src="https://www.google.com/maps?q=revolution%20tatuajes%20rionegro&output=embed" width="100%"
+              height="320" style="border:0" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+      </div>
+      <div class="row g-4 mt-1">
+        <div class="col-md-6">
+          <div class="glow-card p-4 h-100">
+            <div class="mb-2 fw-bold">Dirección y contacto</div>
+            <div>a 47-99, Cl. 49 #471, Rionegro, Antioquia</div>
+            <div>+57 314 8173312</div>
+            <div>revolutiontattoo@gmail.com</div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="glow-card p-4 h-100">
+            <div class="mb-2 fw-bold">Horarios</div>
+            <div>lunes a sábado: 11 a.m. – 8 p.m.</div>
+            <div>domingo: Cerrado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">RESERVAS</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <form class="glow-card p-4">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Nombre</label><input type="text"
+                  class="form-control bg-dark text-white border-0" placeholder="Tu nombre" required></div>
+              <div class="col-md-6"><label class="form-label">Email</label><input type="email"
+                  class="form-control bg-dark text-white border-0" placeholder="tu@email.com" required></div>
+              <div class="col-md-6"><label class="form-label">Teléfono</label><input type="tel"
+                  class="form-control bg-dark text-white border-0" placeholder="+57 ..." required></div>
+              <div class="col-md-6"><label class="form-label">Fecha preferida</label><input type="date"
+                  class="form-control bg-dark text-white border-0" required></div>
+              <div class="col-12"><label class="form-label">Descripción</label><textarea
+                  class="form-control bg-dark text-white border-0" rows="4"
+                  placeholder="Cuéntanos sobre tu idea"></textarea></div>
+              <div class="col-12"><button class="btn btn-rt btn-lg" type="submit">Solicitar reserva</button></div>
+            </div>
+          </form>
+        </div>
+        <div class="col-lg-6">
+          <div class="glow-card p-4 h-100 d-flex flex-column justify-content-center">
+            <h5 class="fw-bold mb-3">También puedes escribirnos</h5>
+            <a class="rt-badge mb-2" href="mailto:revolutiontattoo@gmail.com"><i class="bi bi-envelope"></i>
+              revolutiontattoo@gmail.com</a>
+            <a class="rt-badge mb-2" href="tel:+573148173312" target="_blank"><i class="bi bi-telephone"></i> +57 314
+              8173312</a>
+            <div class="d-flex gap-3 mt-3">
+              <a class="rt-badge" href="https://www.facebook.com/faberolaftattoo" target="_blank"><i
+                  class="bi bi-facebook"></i> Facebook</a>
+              <a class="rt-badge" href="https://www.instagram.com/olaf_tatuador/" target="_blank"><i
+                  class="bi bi-instagram"></i> Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <img src="../assets/img/logoRevol.svg" width="50" height="50" alt="logo" class="rounded">
+        <span class="small text-white-50">© <span id="y"></span> Revolution Tattoo. Todos los derechos
+          reservados.</span>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="rt-badge" href="https://www.facebook.com/faberolaftattoo" target="_blank"><i
+            class="bi bi-facebook"></i></a>
+        <a class="rt-badge" href="https://www.instagram.com/olaf_tatuador/" target="_blank"><i
+            class="bi bi-instagram"></i></a>
+        <a class="rt-badge" href="#"><i class="bi bi-twitter-x"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BASE del proyecto (ajusta si lo mueves de carpeta) -->
+  <script>window.RT_BASE = '/Revoluttion_Tatto';</script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+  <!-- JS del carrusel + tienda (index) -->
+  <script src="../assets/js/index.js"></script>
+</body>
+
+</html>

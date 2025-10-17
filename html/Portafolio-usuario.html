@@ -1,0 +1,258 @@
+<!-- Portafolio.html (hamburger lateral + carrusel con blur y fullscreen + modal-carrusel) -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portafolio — Revolution Tattoo</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800;900&family=Kanit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- App styles -->
+    <link rel="stylesheet" href="../assets/css/Style.css">
+    <link rel="stylesheet" href="../assets/css/portafolio-usuario.css">
+</head>
+
+<body>
+    <!-- NAVBAR (brand + botón hamburguesa) -->
+    <nav class="navbar navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="Index-usuario.html">
+                <img src="../assets/img/logoRevol.svg" alt="Revolution" width="70" height="70" class="rounded">
+                <span class="fw-bold">Revolution Tattoo</span>
+            </a>
+            <!-- Botón hamburguesa personalizado -->
+            <button class="hamburger-menu" id="menuToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menú lateral -->
+    <nav class="side-menu" id="sideMenu" aria-label="Menú principal">
+        <ul>
+            <li><a href="Index-usuario.html">Inicio</a></li>
+            <li><a href="Portafolio-usuario.html" class="active">Portafolio</a></li>
+            <li><a href="tienda-usuario.html">Tienda</a></li>
+            <li><a href="Index-usuario.html#acerca">Acerca de Nosotros</a></li>
+            <li class="px-4 mt-3">
+                <a class="btn btn-rt w-100" href="Index-usuario.html#contacto"><i class="bi bi-calendar2-check"></i>Reservas</a>
+            </li>
+        </ul>
+        <a href="Index-usuario.html">
+            <img src="../assets/img/logoRevol.svg" alt="" class="ImgMenuLateral">
+        </a>
+    </nav>
+
+
+    <!-- ENCABEZADO PÁGINA -->
+    <header id="hero" class="hero-section">
+        <div class="hero-bg">
+            <img src="../assets/img/FondoC.png" alt="Tattoo espalda" class="hero-img">
+        </div>
+        <div class="container hero-content">
+            <h1 class="display-3 fw-800 text-gradient">PORTAFOLIO</h1>
+            <!-- <h2 class="lead text-white-50">Tipo de Joyería</h2> -->
+        </div>
+    </header>
+
+
+
+
+    <main class="py-5">
+        <div class="container">
+
+            <!-- Carrusel destacado -->
+            <div id="carouselPortafolio" class="carousel slide rt-carousel mb-4" data-bs-ride="carousel">
+                <!-- Indicadores -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselPortafolio" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselPortafolio" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselPortafolio" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                </div>
+
+                <!-- Slides con blur-frame (imagen centrada y sin deformar) -->
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="rt-blurframe">
+                            <img src="../assets/img/portafolio (1).jpg" class="rt-heroimg" alt="Trabajo 1">
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="rt-blurframe">
+                            <img src="../assets/img/portafolio (2).jpg" class="rt-heroimg" alt="Trabajo 2">
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="rt-blurframe">
+                            <img src="../assets/img/Portafolio (1).jpeg" class="rt-heroimg" alt="Trabajo 3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselPortafolio"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselPortafolio"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+
+                <!-- Botón pantalla completa del CARRUSEL -->
+                <button class="btn btn-outline-light btn-sm rt-fs-btn rt-fs-btn--carousel" id="carouselFs" type="button"
+                    aria-label="Pantalla completa">
+                    <i class="bi bi-arrows-fullscreen"></i>
+                </button>
+            </div>
+
+            <!-- Miniaturas (abren modal-carrusel) -->
+            <div class="row g-3">
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="0">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (1).jpeg" alt="Eagle Wings">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="1">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (1).jpg" alt="Sleeve Tattoo">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="2">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (2).jpg" alt="Skull Art">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="3">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (3).jpg" alt="Leg Tattoo">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="4">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (4).jpg" alt="Floral Design">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="5">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (5).jpg" alt="Back Piece">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="6">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (6).jpg" alt="Geometric Art">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="7">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (7).jpg" alt="Traditional Art">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="7">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (8).jpg" alt="Traditional Art">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="7">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (9).jpg" alt="Traditional Art">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="7">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (10).jpg" alt="Traditional Art">
+                    </button>
+                </div>
+                <div class="col-6 col-sm-4 col-lg-3">
+                    <button class="glow-card p-2 w-100 thumb-btn" data-image-index="7">
+                        <img class="thumb w-100" src="../assets/img/Portafolio (11).jpg" alt="Traditional Art">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-4">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-2">
+                <img src="../assets/img/logoRevol.svg" width="50" height="50" alt="logo" class="rounded">
+                <span class="small text-white-50">© <span id="y"></span> Revolution Tattoo. Todos los derechos
+                    reservados.</span>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="rt-badge" href="https://www.facebook.com/faberolaftattoo" target="_blank"><i
+                        class="bi bi-facebook"></i></a>
+                <a class="rt-badge" href="https://www.instagram.com/olaf_tatuador/" target="_blank"><i
+                        class="bi bi-instagram"></i></a>
+                <a class="rt-badge" href="#"><i class="bi bi-twitter-x" target="_blank"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: visor con navegación -->
+    <div class="modal fade" id="artModal" tabindex="-1" aria-labelledby="artModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen modal-dialog-centered">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary justify-content-center position-relative">
+                    <h1 class="modal-title fs-2 fw-bold text-center" id="artModalLabel">REVOLUTION TATTOO</h1>
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3"
+                        data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0 d-flex align-items-stretch">
+                    <!-- Lado izquierdo -->
+                    <div class="modal-side-info p-4 d-flex flex-column justify-content-center">
+                        <h5 class="fw-bold mb-3 modal-artwork-title">Tatuaje Profesional</h5>
+                        <p class="mb-4 modal-artwork-description">Arte corporal de la más alta calidad, donde cada trazo
+                            cuenta una historia única.</p>
+                    </div>
+                    <!-- Imagen + navegación -->
+                    <div
+                        class="modal-image-container position-relative d-flex align-items-center justify-content-center">
+                        <button class="carousel-btn-prev" id="modalPrev" aria-label="Anterior"><i
+                                class="bi bi-chevron-left"></i></button>
+                        <div class="image-wrapper">
+                            <img id="modalImage" src="" class="modal-main-image" alt="Tattoo Work">
+                        </div>
+                        <button class="carousel-btn-next" id="modalNext" aria-label="Siguiente"><i
+                                class="bi bi-chevron-right"></i></button>
+                    </div>
+                    <!-- Lado derecho -->
+                    <div class="modal-side-info p-4 d-flex flex-column justify-content-center">
+                        <div class="artwork-details">
+                            <p class="mb-3"><strong>CATEGORÍA:</strong><br><span
+                                    class="text-danger fs-5 modal-category">Tatuaje</span></p>
+                            <p class="mb-3"><strong>ETIQUETAS:</strong><br><span class="modal-tags"></span></p>
+                            <p class="mb-3"><strong>FECHA:</strong><br><span class="modal-date">2024</span></p>
+                            <p class="mb-0"><strong>ARTISTA:</strong><br><span class="modal-author">Revolution
+                                    Tattoo</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay difuminado detrás del menú -->
+    <div id="menuOverlay" class="side-menu-overlay"></div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/portafolio.js"></script>
+</body>
+
+</html>

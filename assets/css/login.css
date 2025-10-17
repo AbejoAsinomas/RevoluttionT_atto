@@ -1,0 +1,229 @@
+/* ==========================================================================
+   Revolution Tattoo - Login (Bootstrap split layout + OTP)
+   ========================================================================== */
+
+:root {
+  --bg: #0b0b0b;
+  --card: #fefcf8;                /* marfil */
+  --accent: #a01515;              /* rojo RT */
+  --accent-border: rgba(160, 21, 21, .55);
+  --soft: #f3f4f6;
+  --grey-btn: #6b6b6b;
+  --grey-btn-hover: #595959;
+  --ring: #e4e4e7;
+  --radius: 22px;
+  --shadow: 0 28px 60px rgba(0, 0, 0, .38);
+
+  /* Imagen por defecto (opcional si usas <img>) */
+  --hero-img: url('../img/FondoB.png');
+}
+
+/* Base */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #111;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Tarjeta principal */
+.login-card {
+  max-width: 1100px;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--accent-border);
+}
+
+/* ---------------------------- */
+/* Lado foto (izquierda)        */
+/* ---------------------------- */
+
+.side-photo {
+  position: relative;
+  min-height: 460px;
+}
+.side-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Si prefieres fondo por CSS en vez de <img>, puedes usar .side-photo-bg */
+.side-photo-bg {
+  position: relative;
+  min-height: 560px;
+  background-image: var(--hero-img);
+  background-size: cover;
+  background-position: center;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .18), rgba(0, 0, 0, .36));
+}
+
+/* Cinta roja de marca */
+.rt-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  height: 74px;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing: .4px;
+}
+
+/* ---------------------------- */
+/* Panel derecho (formulario)   */
+/* ---------------------------- */
+.panel {
+  padding: clamp(26px, 4.6vw, 52px);
+}
+
+/* Helpers para headings */
+.panel .brand-title {
+  font-weight: 600;
+}
+.panel .brand-subtitle {
+  color: #6b7280;
+  margin-top: .25rem;
+}
+
+/* ---------------------------- */
+/* Inputs estilo pastilla       */
+/* ---------------------------- */
+.pill {
+  border-radius: 999px !important;
+  background: var(--soft);
+  border: 1px solid transparent;
+  padding: .9rem 1.1rem;
+}
+.pill:focus {
+  background: #fff;
+  border-color: var(--ring);
+  box-shadow: none;
+}
+
+/* Compatibilidad con Bootstrap rounded-pill */
+.form-control.rounded-pill {
+  border-radius: 999px !important;
+  background: var(--soft);
+  border: 1px solid transparent;
+  padding: .9rem 1.1rem;
+}
+.form-control.rounded-pill:focus {
+  background: #fff;
+  border-color: var(--ring);
+  box-shadow: none;
+}
+
+/* OTP input grande y centrado (si lo usas) */
+.otp-input {
+  letter-spacing: .25em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------- */
+/* Botones                      */
+/* ---------------------------- */
+.btn-grey {
+  background: var(--grey-btn);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: .9rem 1rem;
+}
+.btn-grey:hover {
+  background: var(--grey-btn-hover);
+  color: #fff;
+}
+
+/* Alinea con Bootstrap .btn-secondary si lo usas como CTA gris */
+.btn.btn-secondary.rounded-pill {
+  background: var(--grey-btn);
+  border: 0;
+}
+.btn.btn-secondary.rounded-pill:hover {
+  background: var(--grey-btn-hover);
+}
+
+/* Link de recuperar */
+.btn-link-forgot {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #6b7280;
+  text-decoration: underline;
+  font-size: .9rem;
+}
+
+/* Modal recuperar */
+.forgot-card {
+  background: var(--card);
+  border: 2px solid var(--accent-border);
+  border-radius: 16px;
+}
+
+/* ---------------------------- */
+/* Alertas (Bootstrap)          */
+/* ---------------------------- */
+#alertBox .alert {
+  border-radius: 12px;
+  margin: 0;
+}
+
+/* ---------------------------- */
+/* Pequeños detalles            */
+/* ---------------------------- */
+.form-check-input:focus {
+  box-shadow: 0 0 0 .25rem rgba(160, 21, 21, .15);
+}
+a { color: var(--accent); }
+a:hover { color: #7f1010; }
+
+/* Footer año centrado */
+footer .muted {
+  color: #6b7280;
+}
+
+/* ---------------------------- */
+/* Responsivo                   */
+/* ---------------------------- */
+@media (max-width: 991.98px) {
+  .rt-band {
+    bottom: 6%;
+    height: 58px;
+    font-size: clamp(16px, 4vw, 20px);
+  }
+  .side-photo, .side-photo-bg {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .panel {
+    padding: 24px;
+  }
+  .rt-band {
+    bottom: 4%;
+    height: 50px;
+  }
+}
+
+/* ---------------------------- */
+/* Estados de pasos (si no usas
+   las utilidades d-none de BS) */
+/* ---------------------------- */
+/* .is-active { display: block !important; }
+   .is-hidden { display: none !important; } */

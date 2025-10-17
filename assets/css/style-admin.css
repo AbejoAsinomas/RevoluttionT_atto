@@ -1,0 +1,674 @@
+/* =======================================================================
+   REVOLUTION TATTOO – ADMIN / HOME
+   ======================================================================= */
+
+
+/* ================= VARIABLES Y BASE ================= */
+:root {
+    --rt-red: #b42213;
+    --rt-red-2: #ab200e;
+    --rt-dark: #0b0b0b;
+    --rt-glass: rgba(25, 25, 25, .72);
+    --rt-border: rgba(255, 255, 255, .08);
+    --rt-soft: #f6f6f6;
+    --rt-grad: linear-gradient(135deg, #8a0303, #970d0d);
+    --rt-grad-soft: linear-gradient(135deg, #c53123, #3d7b63);
+}
+
+html,
+body {
+    background: #000;
+    color: #fff;
+    font-family: "Kanit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    min-height: 100%;
+    background-image: url('../img/Fondo1.1.png');
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100% auto;
+}
+
+/* Títulos con Playfair (mismo que Index) */
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: .5px;
+}
+
+
+/* ================= NAVBAR ================= */
+/* Barra superior igual a Index: blur + fondo oscuro translúcido + hover rojo */
+.navbar {
+    backdrop-filter: saturate(150%) blur(6px);
+    background: rgba(10, 10, 10, .78) !important;
+    border-bottom: 1px solid var(--rt-border);
+}
+
+/* Enlaces dentro de navbar (si usas .nav-link en Home) */
+.navbar .nav-link {
+    color: #fff !important;
+    letter-spacing: .5px;
+    transition: color .3s ease;
+    font-weight: 700;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--rt-red) !important;
+}
+
+/* Marca/Logo */
+.navbar .navbar-brand {
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.navbar .navbar-brand img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+/*------------ cerrar session --------------- */
+
+/* Cerrar sesión – realce sutil */
+button[data-action="logout"] {
+    border-radius: .6rem;
+}
+
+button[data-action="logout"]:hover {
+    border-color: rgba(255, 255, 255, .28);
+    transform: translateY(-1px);
+}
+
+/* Animación al cerrar sesión */
+.logout-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .92);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    z-index: 5000;
+    opacity: 0;
+    animation: fadeOutIn 3s forwards;
+}
+
+@keyframes fadeOutIn {
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* ================= BOTONES COMUNES ================= */
+.btn-rt {
+    background: var(--rt-red);
+    border-color: var(--rt-red);
+    color: #fff;
+}
+
+.btn-rt:hover {
+    background: #8f1c10;
+    border-color: #8f1c10;
+    color: #fff;
+}
+
+/* Outline claro usado en botones del hero */
+#home .btn.btn-outline-light {
+    border-color: rgba(255, 255, 255, .65);
+    color: #fff;
+}
+
+#home .btn.btn-outline-light:hover {
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .85);
+}
+
+span.facebook {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.facebook:hover {
+    color: #5193ef;
+}
+
+span.instagram {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.instagram:hover {
+    color: #e1306c;
+}
+
+
+/* ================= BREADCRUMB (Home) ================= */
+.breadcrumb-rt {
+    letter-spacing: .5px;
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a.text-home {
+    color: white;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    padding: 0.3rem;
+}
+
+a.text-home:hover {
+    color: var(--rt-red);
+}
+
+/* Links variados del admin (se conservan) */
+a.tex-tienda,
+a.tex-administar-portafolio,
+a.tex-administar-tienda-listado,
+a.adm-portafolio-listado,
+a.adm-agenda {
+    color: white;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    padding: 0.3rem;
+}
+
+a.tex-tienda:hover,
+a.tex-administar-portafolio:hover,
+a.tex-administar-tienda-listado:hover,
+a.adm-portafolio-listado:hover,
+a.adm-agenda:hover {
+    color: var(--rt-red);
+}
+
+
+/* ================= HERO ================= */
+/* Hero con imagen en el lado derecho y títulos grandes (igual que Index) */
+.hero {
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Contenedor de imagen a la derecha con degradado hacia el centro */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 38%;
+    z-index: 1;
+}
+
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, .99) 10%,
+            rgba(0, 0, 0, .90) 40%,
+            rgba(0, 0, 0, 0) 100%);
+}
+
+/* Imagen del panel derecho (sin recorte) */
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* muestra completa */
+    object-position: right center;
+    filter: grayscale(100%);
+}
+
+/* Contenido encima de hero */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Títulos principales del hero */
+.hero-title {
+    font-size: clamp(2.8rem, 7vw, 8rem);
+    font-weight: 800;
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+.hero-sub {
+    font-size: clamp(2.6rem, 6.5vw, 7.5rem);
+    font-weight: 800;
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Badges de redes (idénticos a Index) */
+.rt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .7rem;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 999px;
+    color: #fff;
+}
+
+/* Iconos dentro de badges */
+
+.text-lg-end {
+    position: relative;
+    top: 20rem;
+}
+
+/* ================= PANEL “GLASS” (SE CONSERVA) ================= */
+.rt-panel {
+    background: var(--rt-glass);
+    border: 1px solid var(--rt-border);
+    border-radius: 1.1rem;
+    padding: 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    position: relative;
+    overflow: hidden;
+}
+
+.rt-panel::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 40%;
+    background:
+        radial-gradient(60% 70% at 20% 0%, rgba(255, 255, 255, .08), transparent 60%),
+        linear-gradient(120deg, rgba(212, 60, 44, .18), transparent 30% 70%, rgba(42, 165, 106, .14));
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+/* Título genérico del panel */
+h1.rt-title {
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-align: center;
+    margin: 1.25rem 0 1.75rem;
+}
+
+
+/* ================= FORMULARIOS (SE CONSERVA) ================= */
+.form-control,
+.form-select {
+    background: #111;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .15);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #121212;
+    color: #fff;
+    border-color: #666;
+    box-shadow: none;
+}
+
+label.form-label {
+    color: #d7d7d7;
+    font-size: .95rem;
+}
+
+textarea {
+    min-height: 320px;
+}
+
+
+/* ================= BOTONES EXTRA (SE CONSERVA) ================= */
+.btn-rt-red {
+    background: #8f1c10;
+    border-color: #8f1c10;
+}
+
+.btn-rt-red:hover {
+    background: #74170d;
+    border-color: #74170d;
+}
+
+.btn-rt-grad {
+    background: var(--rt-grad);
+    border: none;
+}
+
+.btn-rt-grad:hover {
+    filter: saturate(115%);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #ffffff;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, .14);
+}
+
+/* Helpers */
+.small-muted {
+    color: #bdbdbd;
+    font-size: .9rem;
+}
+
+
+/* =========== HOME (hero simple) – LEGADO (SE CONSERVA) =========== */
+/* Si usas .hero-rt en otras vistas lo mantenemos tal cual */
+.hero-rt {
+    min-height: 90svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: url('../img/Fondo1.1.png') center/cover no-repeat fixed;
+}
+
+.hero-rt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .85) 60%);
+}
+
+.hero-rt .content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========== GRILLA SELECCIONABLE (Portafolio/Tienda) =========== */
+.rt-actionbar {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.rt-card,
+.rt-product {
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 1rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.rt-card:hover,
+.rt-product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+}
+
+.rt-card img,
+.rt-product img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Checkbox flotante en modos de edición/eliminación */
+.rt-select {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 3;
+    display: none;
+}
+
+[data-mode="edit"] .rt-select,
+[data-mode="delete"] .rt-select {
+    display: block;
+}
+
+.rt-select .form-check-input {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.rt-card .rt-body {
+    padding: .75rem 1rem 1rem;
+}
+
+.rt-product .rt-body {
+    padding: 1rem 1.1rem;
+}
+
+.rt-product .title {
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+.rt-product .meta {
+    color: #bfbfbf;
+    font-size: .9rem;
+}
+
+.rt-product .price {
+    margin-top: .25rem;
+}
+
+/* Barra de confirmación/acciones masivas */
+.toolbar-confirm {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+[data-mode="edit"] .toolbar-default,
+[data-mode="delete"] .toolbar-default {
+    display: none;
+}
+
+[data-mode="edit"] .toolbar-confirm,
+[data-mode="delete"] .toolbar-confirm {
+    display: flex;
+}
+
+
+/* =========== AGENDA =========== */
+/* (RESPETADO como pediste) */
+.rt-agenda {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.rt-monthbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: .65rem 1rem;
+    border-radius: .9rem;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--rt-border);
+}
+
+.rt-monthbar .badge-pill {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: .75rem;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+
+.rt-daygrid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: .9rem;
+}
+
+.rt-day {
+    aspect-ratio: 1/1;
+    border-radius: .9rem;
+    background: rgba(255, 255, 255, .04);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .06);
+}
+
+.rt-day .num {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.rt-dot {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+.rt-dot.p1 {
+    background: #8a2be2;
+}
+
+.rt-dot.p2 {
+    background: #ff375f;
+}
+
+.rt-dot.p3 {
+    background: #0fd6a8;
+}
+
+.rt-dot.p4 {
+    background: #ffb020;
+}
+
+.rt-day.selected {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28);
+    background: linear-gradient(180deg, rgba(255, 0, 64, .18), rgba(255, 255, 255, .08));
+}
+
+/* Barras guía (X/Y) puestas por JS */
+.rt-crossX,
+.rt-crossY {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(255, 255, 255, .18);
+    filter: blur(4px);
+    z-index: 0;
+    border-radius: .5rem;
+}
+
+/* Lista derecha (detalle del día) */
+.rt-right {
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--rt-border);
+    border-radius: 1rem;
+    padding: 1rem;
+    height: 100%;
+}
+
+.rt-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.rt-item:last-child {
+    border-bottom: none;
+}
+
+.rt-time {
+    background: #8f1c10;
+    border: none;
+    color: #fff;
+    padding: .45rem .75rem;
+    border-radius: .5rem;
+}
+
+.rt-arrow {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: .6rem;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #fff;
+}
+
+
+/* ================= OFFCANVAS (SE CONSERVA) ================= */
+.offcanvas-rt {
+    background: rgba(25, 25, 25, .96);
+    color: #fff;
+    border-left: 1px solid var(--rt-border);
+    backdrop-filter: blur(10px) saturate(120%);
+}
+
+.offcanvas-rt .rt-drop {
+    height: 220px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .rt-drop {
+        height: 220px;
+    }
+
+    .rt-day img {
+        height: 200px;
+    }
+}
+
+/* --- Fix: la navbar encima y el hero no captura clics --- */
+.navbar,
+.navbar.fixed-top {
+    position: relative;
+    /* mantiene el fixed-top de BS */
+    z-index: 2000;
+    /* por encima de cualquier capa del hero */
+}
+
+/* El fondo/overlay del hero no debe interceptar clicks */
+.hero-bg,
+.hero-bg::before,
+.hero-bg::after,
+.hero-img {
+    pointer-events: none !important;
+}
+
+/* Asegura que el hero no cree una pila por encima accidentalmente */
+.hero {
+    position: relative;
+    z-index: 1;
+}

@@ -1,0 +1,639 @@
+/* ===================== VARIABLES Y BASE ===================== */
+:root {
+  --rt-red: #b42213;
+  --rt-red-2: #ab200e;
+  --rt-dark: #0f0f0f;
+  --rt-light: #f6f6f6;
+}
+
+html,
+body {
+  background: #000;
+  color: var(--rt-light);
+  font-family: "Kanit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  /* Fondo repetido verticalmente */
+  background-image: url('../img/Fondo1.1.png');
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: .5px
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  backdrop-filter: saturate(150%) blur(6px);
+  background: rgba(10, 10, 10, .75) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .05)
+}
+
+.navbar .nav-link {
+  letter-spacing: .5px
+}
+
+a.nav-link {
+  color: white;
+  transition: color 0.3s ease;
+}
+
+a.nav-link:hover {
+  color: #b42213;
+}
+
+.btn-rt {
+  background: var(--rt-red);
+  border-color: var(--rt-red)
+}
+
+.btn-rt:hover {
+  background: #8f1c10;
+  border-color: #8f1c10
+}
+
+span.facebook {
+  color: white;
+  transition: color 0.3s ease;
+}
+
+.facebook:hover {
+  color: #5193ef;
+}
+
+span.instagram {
+  color: white;
+  transition: color 0.3s ease;
+}
+
+.instagram:hover {
+  color: #e1306c;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 100svh;
+  position: relative;
+}
+
+.hero::after {
+  /* content: ""; */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .85) 60%)
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 8rem);
+  font-weight: 800;
+}
+
+.hero-sub {
+  font-size: clamp(2.6rem, 6.5vw, 7.5rem);
+  font-weight: 800
+}
+
+
+/* ===================== SECTION TITLE ===================== */
+.section-title {
+  font-weight: 800;
+  display: inline-block;
+  padding: .25rem .75rem;
+  background: linear-gradient(135deg, rgba(180, 34, 19, .85), rgba(180, 34, 19, .55));
+  border-radius: .5rem;
+  box-shadow: 0 8px 26px rgba(180, 34, 19, .25)
+}
+
+
+/* ===================== PORTAFOLIO (tarjetas e indicadores) ===================== */
+.glow-card {
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 1rem;
+  box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+  transition: box-shadow .2s ease, transform .2s ease
+}
+
+.glow-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px rgba(180, 34, 19, .55), 0 16px 40px rgba(0, 0, 0, .55)
+}
+
+.thumb {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: .75rem
+}
+
+.rt-carousel .carousel-item {
+  height: clamp(260px, 42vw, 480px)
+}
+
+.rt-carousel .carousel-item img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem
+}
+
+.rt-carousel .carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%
+}
+
+.rt-carousel .carousel-control-prev,
+.rt-carousel .carousel-control-next {
+  width: 10%
+}
+
+
+/* ===================== TIENDA (iconos y productos) ===================== */
+.icon-tienda {
+  font-size: 2rem;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1)
+}
+
+.product img {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: .75rem
+}
+
+
+/* ===================== ACERCA / CONTACTO ===================== */
+.quote {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 52ch;
+}
+
+.map-wrap {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 12px 40px rgba(180, 34, 19, .25)
+}
+
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: #070707;
+  border-top: 1px solid rgba(255, 255, 255, .05)
+}
+
+
+/* ===================== UTILIDADES ===================== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .1), transparent)
+}
+
+.rt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .7rem;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px
+}
+
+
+/* ===========================================================
+   CARRUSEL – Variante con efecto glass (Index)
+   =========================================================== */
+.carousel-btn-prev,
+.carousel-btn-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: rgba(255, 68, 68, .85);
+  color: #fff;
+  transition: transform .2s, background .2s
+}
+
+.carousel-btn-prev {
+  left: 28px
+}
+
+.carousel-btn-next {
+  right: 28px
+}
+
+.carousel-btn-prev:hover,
+.carousel-btn-next:hover {
+  background: rgba(255, 68, 68, 1);
+  transform: translateY(-50%) scale(1.06)
+}
+
+
+/* ===========================================================
+   CARRUSEL – Blur + fullscreen (sin vidrio)
+   =========================================================== */
+.rt-carousel {
+  position: relative
+}
+
+.rt-carousel .carousel-item {
+  height: clamp(320px, 44vw, 520px)
+}
+
+.rt-carousel .carousel-control-prev,
+.rt-carousel .carousel-control-next,
+.rt-carousel .carousel-indicators {
+  z-index: 40
+}
+
+/* Marco con fondo borroso y viñeta */
+.rt-blurframe {
+  position: relative;
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center
+}
+
+.rt-blurframe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px);
+  transform: scale(1.08);
+  z-index: 1;
+  pointer-events: none
+}
+
+/* Viñeta oscura lateral (sin efecto vidrio) */
+.rt-blurframe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .18) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, .35), transparent 14%, transparent 86%, rgba(0, 0, 0, .35))
+}
+
+/* Imagen principal centrada, sin deformar */
+.rt-heroimg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  position: relative;
+  z-index: 2;
+  border-radius: 1rem
+}
+
+/* Botón pantalla completa del carrusel */
+.rt-fs-btn {
+  position: absolute;
+  z-index: 50;
+  border-color: rgba(255, 255, 255, .35) !important;
+  color: #fff !important;
+  backdrop-filter: saturate(140%) blur(4px)
+}
+
+.rt-fs-btn:hover {
+  background: rgba(255, 255, 255, .1) !important
+}
+
+.rt-fs-btn--carousel {
+  top: 12px;
+  right: 12px
+}
+
+/* Estado fullscreen del carrusel */
+.rt-carousel:fullscreen,
+.rt-carousel:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  background: #000
+}
+
+.rt-carousel:fullscreen .carousel-item,
+.rt-carousel:-webkit-full-screen .carousel-item {
+  height: 100vh
+}
+
+.rt-carousel:fullscreen .rt-blurframe,
+.rt-carousel:-webkit-full-screen .rt-blurframe {
+  height: 100%
+}
+
+.rt-carousel:fullscreen .rt-heroimg,
+.rt-carousel:-webkit-full-screen .rt-heroimg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center
+}
+
+.rt-carousel:fullscreen .carousel-indicators,
+.rt-carousel:-webkit-full-screen .carousel-indicators {
+  bottom: 20px
+}
+
+/* Asegura z-index sobre overlays */
+.carousel-btn-prev,
+.carousel-btn-next {
+  z-index: 20
+}
+
+
+/* ===================== AJUSTES / DUPLICADOS (mantener orden) ===================== */
+/* Altura del slide (ajústala a tu gusto) */
+.rt-carousel .carousel-item {
+  height: clamp(320px, 44vw, 520px);
+}
+
+/* Marco que contiene la imagen y el fondo borroso */
+.rt-blurframe {
+  position: relative;
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* Fondo borroso escalado (misma imagen) */
+.rt-blurframe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px);
+  transform: scale(1.08);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Viñeta lateral + radial */
+.rt-blurframe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .18) 100%),
+    linear-gradient(to right, rgba(0, 0, 0, .35), transparent 14%, transparent 86%, rgba(0, 0, 0, .35));
+}
+
+/* Imagen principal, centrada y sin recortes/deformaciones */
+.rt-heroimg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  position: relative;
+  z-index: 2;
+  border-radius: 1rem;
+}
+
+
+/* Imagen principal del carrusel a alto completo (sin bordes redondeados) */
+#carouselPortafolio .rt-blurframe>.rt-heroimg {
+  height: 100% !important;
+  width: auto !important;
+  max-height: 100% !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block;
+  margin: 0 auto;
+  z-index: 2;
+  border-radius: 0 !important;
+  /* 🔥 quita bordes redondeados */
+}
+
+/* Neutraliza estilos heredados no deseados de Bootstrap */
+#carouselPortafolio .carousel-item img:not(.rt-heroimg) {
+  object-fit: initial !important;
+}
+
+
+/* ===========================================================
+   HERO – Imagen de fondo lateral (variantes)
+   =========================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  /* primera variante: mitad derecha */
+  z-index: 1;
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.99) 10%,
+      /* negro casi sólido al borde izquierdo */
+      rgba(0, 0, 0, 0.9) 40%,
+      /* sigue fuerte */
+      rgba(0, 0, 0, 0.0) 100%
+      /* desaparece hacia la derecha */
+    );
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* muestra la imagen entera sin recortar */
+  object-position: right center;
+  /* pegada al lado derecho */
+  filter: grayscale(100%);
+}
+
+/* segunda variante: más angosto (38%) */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 38%;
+  /* antes 50%, ahora más angosto */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  /* se muestra encima de la imagen */
+}
+
+/* fin imagen */
+
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:768px) {
+  .modal-body {
+    flex-direction: column;
+    height: auto
+  }
+
+  .modal-side-info {
+    flex: none;
+    max-width: 100%;
+    order: 2
+  }
+
+  .modal-image-container {
+    order: 1;
+    min-height: 50vh
+  }
+
+  .carousel-btn-prev {
+    left: 16px
+  }
+
+  .carousel-btn-next {
+    right: 16px
+  }
+}
+
+
+/* ===================== FIX POSICIONAMIENTO PUNTUAL ===================== */
+.col-lg-5 {
+  position: relative;
+  top: 20rem;
+  left: 10rem;
+}
+
+
+/* === Tarjeta de producto estilo glow-card (como el diseño original) === */
+.product-card,
+.product.glow-card {
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover,
+.product.glow-card:hover {
+  border-color: rgba(255, 255, 255, .14);
+}
+
+.rt-thumb {
+  position: relative;
+  width: 100%;
+}
+
+.rt-thumb::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+
+/* 1:1 */
+.rt-thumb>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+.product-body {
+  padding: .6rem .75rem .8rem;
+}
+
+.product-title {
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.product-sub {
+  color: rgba(255, 255, 255, .55);
+  font-size: .85rem;
+}
+
+.product-price {
+  font-weight: 700;
+  margin-top: .25rem;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Animación usada por los JS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(6px)
+}
+
+.fade-in-active {
+  animation: fadeInUp .28s ease-out forwards
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}

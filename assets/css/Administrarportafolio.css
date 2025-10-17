@@ -1,0 +1,239 @@
+/* ===================== Variables y base ===================== */
+:root {
+    --rt-red: #b42213;
+    --rt-red-2: #ab200e;
+    --rt-green: #2aa56a;
+    --rt-dark: #0e0e0f;
+    --rt-light: #f6f6f6;
+}
+
+html,
+body {
+    background: #000;
+    color: var(--rt-light);
+    font-family: "Kanit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    /* fondo del sitio: usa el mismo patrón del index */
+    background-image: url('../img/Fondo1.1.png');
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100% auto;
+    /* mismo tratamiento del index */
+}
+
+/* ===================== NAVBAR (mismo patrón del Index) ===================== */
+.navbar {
+    backdrop-filter: saturate(150%) blur(6px);
+    background: rgba(10, 10, 10, .75) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+
+.navbar .navbar-brand span {
+    letter-spacing: .4px
+}
+
+.navbar .nav-link {
+    color: #fff;
+    transition: color .2s ease
+}
+
+.navbar .nav-link:hover {
+    color: var(--rt-red)
+}
+
+/* Migas superiores a la derecha */
+.breadcrumb-rt {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+}
+
+.breadcrumb-rt a {
+    color: rgba(255, 255, 255, .8);
+    text-decoration: none;
+}
+
+.breadcrumb-rt a.tex-administar-portafolio {
+    position: relative;
+    padding-left: .6rem;
+}
+
+.breadcrumb-rt a.tex-administar-portafolio::before {
+    position: absolute;
+    left: -.5rem;
+    color: rgba(255, 255, 255, .35);
+}
+
+.breadcrumb-rt a:first-child::before {
+    content: "";
+}
+
+a.tex-administar-portafolio {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+a.tex-administar-portafolio:hover {
+    color: #b42213;
+}
+
+a.Portafolio-btn{
+    color: white;
+    text-decoration: none;
+}
+
+/* ===================== TÍTULO ===================== */
+.rt-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: .35rem .9rem;
+    border-radius: .6rem;
+    box-shadow: 0 8px 26px rgba(180, 34, 19, .25);
+    margin-bottom: 1.25rem;
+}
+
+/* ===================== PANEL principal (vidrio + glow rojo) ===================== */
+.rt-panel {
+    position: relative;
+    border-radius: 1.1rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background:
+        radial-gradient(120% 120% at 50% 20%, rgba(255, 80, 80, .20), rgba(30, 30, 30, 1) 60%),
+        linear-gradient(180deg, rgba(255, 80, 80, .15), rgba(0, 0, 0, 0) 50%);
+    border: 1px solid rgba(255, 255, 255, .07);
+    box-shadow: 0 0 0 2px rgba(255, 68, 68, .25), 0 24px 60px rgba(0, 0, 0, .55);
+    backdrop-filter: blur(6px);
+}
+
+/* ===================== Formulario ===================== */
+.form-label {
+    font-weight: 600;
+    color: #dcdcdc;
+}
+
+/* Cuadros de texto a juego */
+.form-control,
+.form-select {
+    background: #101010;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: .8rem;
+    min-height: 46px;
+}
+
+textarea.form-control {
+    min-height: 280px;
+    /* alto grande como en la maqueta */
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba(255, 68, 68, .6);
+    box-shadow: 0 0 0 .2rem rgba(255, 68, 68, .15);
+    background: #101010;
+    color: #fff;
+}
+
+/* ===================== Dropzones ===================== */
+.rt-drop {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .04));
+    border: 2px solid rgba(255, 255, 255, .85);
+    border-radius: 1rem;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.rt-drop input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.rt-empty {
+    text-align: center;
+    color: rgba(255, 255, 255, .8);
+}
+
+.rt-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: .35rem
+}
+
+/* Preview (cuando admin-common agrega .rt-preview) */
+.rt-drop img.rt-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(2px) saturate(110%);
+    /* sutil blur como en la captura */
+}
+
+.rt-drop:hover {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 68, 68, .45), 0 20px 50px rgba(0, 0, 0, .55);
+}
+
+/* ===================== Botones de acción ===================== */
+.btn-rt-red {
+    background: linear-gradient(135deg, rgba(180, 34, 19, .85), rgba(180, 34, 19, .6));
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: .9rem;
+    min-width: 160px;
+    height: 48px;
+    box-shadow: 0 10px 24px rgba(180, 34, 19, .25);
+}
+
+.btn-rt-red:hover {
+    filter: brightness(1.05)
+}
+
+.btn-rt-grad {
+    background: linear-gradient(135deg, #2b2b2b, #3a926b);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: .9rem;
+    min-width: 160px;
+    height: 48px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .45);
+}
+
+.btn-rt-grad:hover {
+    filter: brightness(1.05)
+}
+
+/* Alineación de botones en el panel */
+.rt-panel .btn {
+    padding: .65rem 1.2rem;
+    background-color: rgba(255, 0, 0, 0);
+    border-color: white;
+    color: white;
+}
+
+/* ===================== Responsivo ===================== */
+@media (min-width: 992px) {
+    .rt-panel {
+        padding: 1.5rem 1.75rem 1.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .rt-drop {
+        height: 190px;
+    }
+
+    textarea.form-control {
+        min-height: 220px;
+    }
+}

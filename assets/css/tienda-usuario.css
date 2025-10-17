@@ -1,0 +1,629 @@
+/* =======================================================
+   VARIABLES GLOBALES (paleta de colores del proyecto)
+   - Usa estas variables para mantener coherencia de diseño.
+   ======================================================= */
+:root {
+    --rt-red: #b42213;
+    /* Rojo principal de marca */
+    --rt-red-2: #8f1c10;
+    /* Rojo oscuro (hover/acentos) */
+    --rt-dark: #0c0c0c;
+    /* Fondo negro intenso */
+    --rt-light: #f6f6f6;
+    /* Texto claro sobre fondo oscuro */
+    --rt-ink: #141414;
+    /* Fondo para tarjetas/productos */
+    --rt-surface: #0b0b0b;
+    /* Fondo de secciones */
+}
+
+/* =======================================================
+   BASE (reseteo y tipografía principal)
+   ======================================================= */
+html,
+body {
+    background: #000;
+    /* Fondo negro global */
+    color: var(--rt-light);
+    font-family: "Kanit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+/* =======================================================
+   NAVBAR (barra superior fija)
+   ======================================================= */
+.navbar-custom {
+    background: transparent;
+    /* Transparente por defecto */
+    transition: background .25s ease, backdrop-filter .25s ease, border-color .25s ease;
+    border-bottom: 1px solid transparent;
+    backdrop-filter: none;
+    /* Se puede activar blur en scroll */
+}
+
+/* Botones con colores de marca */
+.btn-rt {
+    background: var(--rt-red);
+    border-color: var(--rt-red)
+}
+
+.btn-rt:hover {
+    background: var(--rt-red-2);
+    border-color: var(--rt-red-2)
+}
+
+/* Insignias/redes sociales */
+.rt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem .65rem;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 999px;
+    /* redondeo total (pill) */
+}
+
+/* =======================================================
+   HAMBURGUESA + MENÚ LATERAL
+   ======================================================= */
+/* =======================================================
+   HAMBURGUESA + MENÚ LATERAL (compatible Tienda/Portafolio)
+   - Mantiene tu overlay difuminado existente (.side-menu-overlay)
+   - Soporta <nav class="side-menu"><ul><li><a>...</a></li></ul>
+   ======================================================= */
+
+.hamburger-menu {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    position: relative;
+    z-index: 1300;
+    /* por encima del menú */
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #ff4444;
+    margin: 6px 0;
+    border-radius: 2px;
+    transition: all .3s ease;
+}
+
+/* Animación a X */
+.hamburger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px)
+}
+
+.hamburger-menu.active span:nth-child(2) {
+    opacity: 0
+}
+
+.hamburger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px)
+}
+
+/* ----------------------Hamburgesa--------------------- */
+
+/* Overlay difuminado detrás del menú */
+.side-menu-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, .45) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    backdrop-filter: blur(2px) !important;
+    z-index: 1060 !important;
+    /* sobre navbar (1030) */
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .2s ease !important;
+    display: block !important;
+    /* importante: no uses hidden */
+}
+
+/* Activo cuando el body tiene .menu-open */
+body.menu-open .side-menu-overlay {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Menú lateral por encima del overlay */
+.side-menu {
+    position: fixed !important;
+    z-index: 1070 !important;
+}
+
+/* Botón hamburguesa SIEMPRE arriba de todo */
+.hamburger-menu {
+    position: fixed !important;
+    /* fijo para que no lo tape nada */
+    top: 18px;
+    /* ajusta según tu navbar */
+    right: 18px;
+    z-index: 1080 !important;
+}
+
+
+/* --------------------fin hamburguesa----------------------- */
+
+/* Contenedor del menú lateral */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    /* Oculto por defecto */
+    width: 320px;
+    height: 100vh;
+    z-index: 1250;
+    padding-top: 50px;
+    /* espacio para navbar fixed-top (como Portafolio) */
+    background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 100%);
+    box-shadow: -6px 0 18px rgba(0, 0, 0, .4);
+    transition: right .28s ease;
+}
+
+.side-menu.active {
+    right: 0
+}
+
+/* ===== Estructura basada en <ul><li><a> del Portafolio ===== */
+.side-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.side-menu ul li {
+    padding: 18px 28px;
+    border-bottom: 1px solid #343434;
+}
+
+.side-menu ul li a {
+    display: block;
+    color: #eaeaea;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: transform .2s, color .2s;
+}
+
+.side-menu ul li a:hover,
+.side-menu ul li a.active {
+    color: #ff6a6a;
+    transform: translateX(6px);
+}
+
+/* ===== Compatibilidad con la versión anterior (side-link) ===== */
+.side-menu .side-link {
+    display: block;
+    padding: 14px 0;
+    color: #eaeaea;
+    text-decoration: none;
+    border-bottom: 1px solid #343434;
+    transition: transform .2s, color .2s;
+}
+
+.side-menu .side-link:hover {
+    color: #ff6a6a;
+    transform: translateX(6px);
+}
+
+/* ===== Overlay (se conserva tal cual) ===== */
+.side-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(2px);
+    z-index: 1200;
+}
+
+/* Bloqueo de scroll al abrir */
+body.menu-open {
+    overflow: hidden
+}
+
+
+/* =======================================================
+   HERO (sección de cabecera)
+   ======================================================= */
+.hero-section {
+    min-height: 72svh;
+    /* altura relativa a viewport */
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .85)),
+        url("../assets/img/Fondo.png") center/cover fixed no-repeat;
+    position: relative;
+}
+
+/* Texto con degradado en títulos */
+.text-gradient {
+    background: linear-gradient(135deg, rgba(180, 34, 19, .95), rgba(180, 34, 19, .55));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.hero-content h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: .12em
+}
+
+/* =======================================================
+   CATEGORÍAS (tarjetas de filtros)
+   ======================================================= */
+.categories-section .cat-card {
+    position: relative;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    color: #dedede;
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.categories-section .cat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, .16);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .45)
+}
+
+/* Ícono dentro de la tarjeta */
+.cat-card__icon {
+    font-size: 2rem;
+    color: var(--rt-red);
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .08)
+}
+
+/* Título y descripción */
+.cat-card__title {
+    margin: .6rem 0 .2rem;
+    color: var(--rt-light);
+    font-weight: 800;
+    letter-spacing: .04em
+}
+
+.cat-card__desc {
+    color: #bfbfbf;
+    font-size: .95rem
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =======================================================
+   FILTROS (barra superior de productos)
+   ======================================================= */
+.filters-bar {
+    border-top: 1px solid rgba(255, 255, 255, .06);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    background: rgba(14, 14, 14, .6);
+    backdrop-filter: blur(6px);
+    padding: 1rem 0
+}
+
+/* Pastillas de filtro */
+.filter-pill {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+    color: #eaeaea;
+    border-radius: 999px;
+    padding: .45rem .9rem;
+    font-weight: 600;
+    transition: background .2s, border-color .2s, transform .2s
+}
+
+.filter-pill:hover {
+    transform: translateY(-1px)
+}
+
+.filter-pill.active {
+    background: linear-gradient(135deg, rgba(180, 34, 19, .9), rgba(180, 34, 19, .55));
+    border-color: transparent;
+    color: #fff
+}
+
+/* Input de búsqueda */
+.search-wrap .form-control::placeholder {
+    color: #9f9f9f
+}
+
+/* Selects (orden y paginado) */
+.form-select.bg-dark.text-white {
+    background-color: #151515 !important;
+    border: 1px solid rgba(255, 255, 255, .08) !important
+}
+
+/* =======================================================
+   PRODUCTOS (tarjetas en la grilla)
+   ======================================================= */
+.products-section {
+    padding: 2.5rem 0;
+    background:
+        radial-gradient(120% 120% at 30% 10%, rgba(180, 34, 19, .24) 0, transparent 60%),
+        var(--rt-surface);
+}
+
+/* Tarjeta individual */
+.product-card {
+    position: relative;
+    background: var(--rt-ink);
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    isolation: isolate;
+}
+
+/* Efecto luminoso interno al hover */
+.product-card::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background: radial-gradient(420px 420px at var(--mx, 50%) var(--my, 50%), rgba(255, 68, 68, .22), rgba(255, 68, 68, 0) 60%);
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity .25s ease;
+    z-index: 0;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, .1);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .45)
+}
+
+.product-card:hover::before {
+    opacity: 1
+}
+
+/* Textos dentro de la tarjeta */
+.product-title {
+    color: var(--rt-light);
+    font-weight: 800;
+    letter-spacing: .02em
+}
+
+.product-subtitle {
+    color: #bdbdbd
+}
+
+.product-price {
+    font-weight: 800
+}
+
+/* Imágenes front/back (efecto hover flip) */
+.product-figure {
+    position: relative;
+    aspect-ratio: 1/1;
+    background: #222
+}
+
+.product-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .25s ease, transform .25s ease;
+    display: block;
+    z-index: 1
+}
+
+.product-img.front {
+    opacity: 1
+}
+
+.product-img.back {
+    opacity: 0
+}
+
+.product-card:hover .product-img.front {
+    opacity: 0
+}
+
+.product-card:hover .product-img.back {
+    opacity: 1
+}
+
+/* =======================================================
+   Imagen fondo
+   ======================================================= */
+
+/* HERO tipo banner */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 45vh;
+    /* Altura del banner */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Imagen de fondo */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    /* ocupa todo el header */
+    z-index: 1;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* que siempre llene */
+    object-position: center;
+    /* centrada */
+}
+
+/* Overlay oscuro para mejorar contraste */
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.5) 10%,
+            rgba(0, 0, 0, 0.99) 100%);
+    z-index: 2;
+}
+
+/* Texto encima de la imagen */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    /* más arriba que la imagen y overlay */
+    color: #fff;
+}
+
+
+/* fin de imagen */
+
+/* =======================================================
+   PAGINACIÓN (navegación inferior)
+   ======================================================= */
+.pagination-dark .page-link {
+    background: #141414;
+    color: #eee;
+    border-color: rgba(255, 255, 255, .08)
+}
+
+.pagination-dark .page-item.active .page-link {
+    background: linear-gradient(135deg, rgba(180, 34, 19, .9), rgba(180, 34, 19, .55));
+    border-color: transparent;
+    color: #fff
+}
+
+.pagination-dark .page-link:hover {
+    filter: brightness(1.1)
+}
+
+/* Animación fade in */
+.fade-in-up {
+    animation: fadeInUp .6s ease forwards
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(26px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/* =======================================================
+   MEDIA QUERIES (responsive)
+   ======================================================= */
+@media (max-width:576px) {
+    .hero-section {
+        min-height: 56svh;
+        /* Reducir altura en móviles */
+    }
+}
+
+.ImgMenuLateral {
+    width: 15rem;
+    height: 15rem;
+    position: relative;
+    top: 3rem;
+    left: 2.5rem
+}
+
+/* === Tarjeta de producto estilo glow-card (como el diseño original) === */
+.product-card,
+.product.glow-card {
+    background: #171717;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover,
+.product.glow-card:hover {
+    border-color: rgba(255, 255, 255, .14);
+}
+
+.rt-thumb {
+    position: relative;
+    width: 100%;
+}
+
+.rt-thumb::before {
+    content: "";
+    display: block;
+    padding-top: 100%;
+}
+
+/* 1:1 */
+.rt-thumb>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+}
+
+.product-body {
+    padding: .6rem .75rem .8rem;
+}
+
+.product-title {
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.product-sub {
+    color: rgba(255, 255, 255, .55);
+    font-size: .85rem;
+}
+
+.product-price {
+    font-weight: 700;
+    margin-top: .25rem;
+}
+
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Animación usada por los JS */
+.fade-in {
+    opacity: 0;
+    transform: translateY(6px)
+}
+
+.fade-in-active {
+    animation: fadeInUp .28s ease-out forwards
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
